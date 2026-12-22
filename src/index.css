@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #fffbf5;
+  --bg-cream-soft: #fff6ec;
+  --surface-white: #ffffff;
+  --surface-blush: #fcecef;
+  --surface-sage: #ebf2ea;
+  --border-warm: #ede3d8;
+  --border-blush: #f2cfd6;
+  --border-sage: #c9dcc6;
+  --ink-primary: #4a3f3a;
+  --ink-secondary: #756760;
+  --ink-muted: #988b84;
+  --accent-pink: #d47183;
+  --accent-pink-hover: #be5b6e;
+  --accent-sage: #6a8d70;
+  --accent-gold: #c69f58;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    font-family: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(252, 236, 239, 0.72) 0%, transparent 40%),
+      radial-gradient(circle at 88% 18%, rgba(235, 242, 234, 0.78) 0%, transparent 42%),
+      radial-gradient(circle at 50% 92%, rgba(253, 242, 229, 0.75) 0%, transparent 46%),
+      var(--bg-cream);
+    color: var(--ink-primary);
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Mali", "IBM Plex Sans Thai", cursive, sans-serif;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  button, a, textarea, input {
+    font-family: inherit;
+  }
+}
+
+/* Soft falling snow animation (compositor-only) */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 24px), 108vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes giftWobble {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+  40% {
+    transform: rotate(4deg) scale(1.04);
+  }
+  60% {
+    transform: rotate(-2.5deg) scale(1.03);
+  }
+  80% {
+    transform: rotate(2deg) scale(1.02);
+  }
+}
+
+@keyframes lidPop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-4px, -22px, 0) rotate(-14deg);
+  }
+  100% {
+    transform: translate3d(-10px, -28px, 0) rotate(-20deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes envelopeSlideUp {
+  0% {
+    transform: translate3d(0, 28px, 0) scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heartRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.5);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--heart-drift, 18px), -180px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes softReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) rotate(24deg);
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gift-wobble {
+  animation: giftWobble 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.animate-lid-pop {
+  animation: lidPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-envelope-reveal {
+  animation: envelopeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-heart-rise {
+  animation: heartRise var(--rise-duration, 4.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-soft-reveal {
+  animation: softReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-sparkle-burst {
+  animation: sparkleBurst 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Soft paper card texture with single-level elevation */
+.keepsake-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 14px 40px -22px rgba(74, 63, 58, 0.16);
+}
+
+/* Blend watercolor illustrations onto ivory paper background */
+.watercolor-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall,
+  .animate-gentle-float,
+  .animate-gift-wobble,
+  .animate-lid-pop,
+  .animate-envelope-reveal,
+  .animate-heart-rise,
+  .animate-soft-reveal,
+  .animate-sparkle-burst {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

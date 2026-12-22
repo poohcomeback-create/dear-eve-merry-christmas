@@ -1,0 +1,6 @@
+{
+  "name": "A Little Christmas Gift for Eve",
+  "description": "ของขวัญคริสต์มาสแบบ Interactive Web Game สุดอบอุ่นโทน Pastel สำหรับอีฟ พร้อมระบบเปิดกล่องของขวัญ 5 ใบและคู่มือเชื่อมต่อ Firebase Firestore สำหรับเจ้าของเว็บไซต์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
